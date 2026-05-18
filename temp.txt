@@ -1,6 +1,0 @@
-PS C:\Users\jubay\MR-Skill-Assets\spatial-governance-skill> echo "Register this anchor" | node .\scripts\hash_intent.js --text
-sha256:009d40e140a5c2e8ab2106dfa494cd9a913ac878269653513a4156c55b8b8b33
-PS C:\Users\jubay\MR-Skill-Assets\spatial-governance-skill> echo "Register this anchor" | node scripts/hash_intent.js --text
-sha256:009d40e140a5c2e8ab2106dfa494cd9a913ac878269653513a4156c55b8b8b33
-PS C:\Users\jubay\MR-Skill-Assets\spatial-governance-skill> node scripts/hash_intent.js --manifest manifest.json
-sha256:8a22f002f77a57c1962bff47de4d99b2d2b1f15db490ef543b330d4fbb70de46
