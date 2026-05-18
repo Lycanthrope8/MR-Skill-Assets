@@ -1,6 +1,6 @@
 {
   "skillId": "spatial-governance-skill",
-  "skillVersion": "0.1.0",
+  "skillVersion": "0.1.1",
   "skillFormatVersion": "1.0",
   "description": "Natural-language governance of spatial anchors in a blockchain-governed multi-user MR system.",
   "supportedChaincodes": [
