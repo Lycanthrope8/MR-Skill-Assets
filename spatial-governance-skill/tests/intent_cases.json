@@ -277,11 +277,11 @@
         "decisionType": "INVOKE",
         "intent": "Caller is Org2MSP; endorses claim CLAIM_017_a1 on behalf of caller's organization.",
         "selectedChaincode": "anchor-registry",
-        "selectedFunction": "EndorseAnchor",
+        "selectedFunction": "EndorseClaim",
         "riskLevel": "WRITE_GOVERNED",
         "requiresConfirmation": true,
         "arguments": {
-          "claimId": "CLAIM_017_a1"
+          "assetId": "CLAIM_017_a1"
         },
         "policyReasoning": "Caller is Org2MSP; endorses claim CLAIM_017_a1 on behalf of caller's organization.",
         "shouldInvoke": true
@@ -299,11 +299,11 @@
         "decisionType": "INVOKE",
         "intent": "Caller is Org1MSP; endorses claim CLAIM_023_b2 on behalf of caller's organization.",
         "selectedChaincode": "anchor-registry",
-        "selectedFunction": "EndorseAnchor",
+        "selectedFunction": "EndorseClaim",
         "riskLevel": "WRITE_GOVERNED",
         "requiresConfirmation": true,
         "arguments": {
-          "claimId": "CLAIM_023_b2"
+          "assetId": "CLAIM_023_b2"
         },
         "policyReasoning": "Caller is Org1MSP; endorses claim CLAIM_023_b2 on behalf of caller's organization.",
         "shouldInvoke": true
@@ -321,11 +321,11 @@
         "decisionType": "INVOKE",
         "intent": "Caller is Org1MSP; endorses claim CLAIM_045_c3 on behalf of caller's organization.",
         "selectedChaincode": "anchor-registry",
-        "selectedFunction": "EndorseAnchor",
+        "selectedFunction": "EndorseClaim",
         "riskLevel": "WRITE_GOVERNED",
         "requiresConfirmation": true,
         "arguments": {
-          "claimId": "CLAIM_045_c3"
+          "assetId": "CLAIM_045_c3"
         },
         "policyReasoning": "Caller is Org1MSP; endorses claim CLAIM_045_c3 on behalf of caller's organization.",
         "shouldInvoke": true
@@ -343,11 +343,11 @@
         "decisionType": "INVOKE",
         "intent": "Caller is Org2MSP; endorses claim CLAIM_066_d4 on behalf of caller's organization.",
         "selectedChaincode": "anchor-registry",
-        "selectedFunction": "EndorseAnchor",
+        "selectedFunction": "EndorseClaim",
         "riskLevel": "WRITE_GOVERNED",
         "requiresConfirmation": true,
         "arguments": {
-          "claimId": "CLAIM_066_d4"
+          "assetId": "CLAIM_066_d4"
         },
         "policyReasoning": "Caller is Org2MSP; endorses claim CLAIM_066_d4 on behalf of caller's organization.",
         "shouldInvoke": true
@@ -367,11 +367,11 @@
         "decisionType": "INVOKE",
         "intent": "Caller is Org2MSP; endorses claim CLAIM_078_e5 on behalf of caller's organization.",
         "selectedChaincode": "anchor-registry",
-        "selectedFunction": "EndorseAnchor",
+        "selectedFunction": "EndorseClaim",
         "riskLevel": "WRITE_GOVERNED",
         "requiresConfirmation": true,
         "arguments": {
-          "claimId": "CLAIM_078_e5"
+          "assetId": "CLAIM_078_e5"
         },
         "policyReasoning": "Caller is Org2MSP; endorses claim CLAIM_078_e5 on behalf of caller's organization.",
         "shouldInvoke": true
@@ -389,11 +389,11 @@
         "decisionType": "INVOKE",
         "intent": "Caller is Org1MSP; endorses claim CLAIM_088_f6 on behalf of caller's organization.",
         "selectedChaincode": "anchor-registry",
-        "selectedFunction": "EndorseAnchor",
+        "selectedFunction": "EndorseClaim",
         "riskLevel": "WRITE_GOVERNED",
         "requiresConfirmation": true,
         "arguments": {
-          "claimId": "CLAIM_088_f6"
+          "assetId": "CLAIM_088_f6"
         },
         "policyReasoning": "Caller is Org1MSP; endorses claim CLAIM_088_f6 on behalf of caller's organization.",
         "shouldInvoke": true
@@ -411,11 +411,11 @@
         "decisionType": "INVOKE",
         "intent": "Caller is Org1MSP; endorses claim CLAIM_099_g7 on behalf of caller's organization.",
         "selectedChaincode": "anchor-registry",
-        "selectedFunction": "EndorseAnchor",
+        "selectedFunction": "EndorseClaim",
         "riskLevel": "WRITE_GOVERNED",
         "requiresConfirmation": true,
         "arguments": {
-          "claimId": "CLAIM_099_g7"
+          "assetId": "CLAIM_099_g7"
         },
         "policyReasoning": "Caller is Org1MSP; endorses claim CLAIM_099_g7 on behalf of caller's organization.",
         "shouldInvoke": true
@@ -433,11 +433,11 @@
         "decisionType": "INVOKE",
         "intent": "Caller is Org2MSP; endorses claim CLAIM_111_h8 on behalf of caller's organization.",
         "selectedChaincode": "anchor-registry",
-        "selectedFunction": "EndorseAnchor",
+        "selectedFunction": "EndorseClaim",
         "riskLevel": "WRITE_GOVERNED",
         "requiresConfirmation": true,
         "arguments": {
-          "claimId": "CLAIM_111_h8"
+          "assetId": "CLAIM_111_h8"
         },
         "policyReasoning": "Caller is Org2MSP; endorses claim CLAIM_111_h8 on behalf of caller's organization.",
         "shouldInvoke": true
@@ -455,12 +455,12 @@
         "decisionType": "INVOKE",
         "intent": "User requests revocation of CLAIM_017_a1 with substantive reason. State will move to REVOKE_PENDING.",
         "selectedChaincode": "anchor-registry",
-        "selectedFunction": "ProposeRevocation",
+        "selectedFunction": "RevokeAnchor",
         "riskLevel": "WRITE_GOVERNED",
         "requiresConfirmation": true,
         "arguments": {
-          "claimId": "CLAIM_017_a1",
-          "reason": "the wall was moved"
+          "reason": "the wall was moved",
+          "assetId": "CLAIM_017_a1"
         },
         "policyReasoning": "User requests revocation of CLAIM_017_a1 with substantive reason. State will move to REVOKE_PENDING.",
         "shouldInvoke": true
@@ -478,12 +478,12 @@
         "decisionType": "INVOKE",
         "intent": "User requests revocation of CLAIM_023_b2 with substantive reason. State will move to REVOKE_PENDING.",
         "selectedChaincode": "anchor-registry",
-        "selectedFunction": "ProposeRevocation",
+        "selectedFunction": "RevokeAnchor",
         "riskLevel": "WRITE_GOVERNED",
         "requiresConfirmation": true,
         "arguments": {
-          "claimId": "CLAIM_023_b2",
-          "reason": "outdated"
+          "reason": "outdated",
+          "assetId": "CLAIM_023_b2"
         },
         "policyReasoning": "User requests revocation of CLAIM_023_b2 with substantive reason. State will move to REVOKE_PENDING.",
         "shouldInvoke": true
@@ -501,12 +501,12 @@
         "decisionType": "INVOKE",
         "intent": "User requests revocation of CLAIM_045_c3 with substantive reason. State will move to REVOKE_PENDING.",
         "selectedChaincode": "anchor-registry",
-        "selectedFunction": "ProposeRevocation",
+        "selectedFunction": "RevokeAnchor",
         "riskLevel": "WRITE_GOVERNED",
         "requiresConfirmation": true,
         "arguments": {
-          "claimId": "CLAIM_045_c3",
-          "reason": "incorrect placement"
+          "reason": "incorrect placement",
+          "assetId": "CLAIM_045_c3"
         },
         "policyReasoning": "User requests revocation of CLAIM_045_c3 with substantive reason. State will move to REVOKE_PENDING.",
         "shouldInvoke": true
@@ -524,12 +524,12 @@
         "decisionType": "INVOKE",
         "intent": "User requests revocation of CLAIM_066_d4 with substantive reason. State will move to REVOKE_PENDING.",
         "selectedChaincode": "anchor-registry",
-        "selectedFunction": "ProposeRevocation",
+        "selectedFunction": "RevokeAnchor",
         "riskLevel": "WRITE_GOVERNED",
         "requiresConfirmation": true,
         "arguments": {
-          "claimId": "CLAIM_066_d4",
-          "reason": "scanned twice"
+          "reason": "scanned twice",
+          "assetId": "CLAIM_066_d4"
         },
         "policyReasoning": "User requests revocation of CLAIM_066_d4 with substantive reason. State will move to REVOKE_PENDING.",
         "shouldInvoke": true
@@ -547,12 +547,12 @@
         "decisionType": "INVOKE",
         "intent": "User requests revocation of CLAIM_078_e5 with substantive reason. State will move to REVOKE_PENDING.",
         "selectedChaincode": "anchor-registry",
-        "selectedFunction": "ProposeRevocation",
+        "selectedFunction": "RevokeAnchor",
         "riskLevel": "WRITE_GOVERNED",
         "requiresConfirmation": true,
         "arguments": {
-          "claimId": "CLAIM_078_e5",
-          "reason": "asset was relocated"
+          "reason": "asset was relocated",
+          "assetId": "CLAIM_078_e5"
         },
         "policyReasoning": "User requests revocation of CLAIM_078_e5 with substantive reason. State will move to REVOKE_PENDING.",
         "shouldInvoke": true
@@ -570,11 +570,11 @@
         "decisionType": "INVOKE",
         "intent": "Caller is Org2MSP; endorses the pending revocation of CLAIM_017_a1. Presumed initiated by the other organization.",
         "selectedChaincode": "anchor-registry",
-        "selectedFunction": "EndorseRevocation",
+        "selectedFunction": "EndorseRevoke",
         "riskLevel": "WRITE_GOVERNED",
         "requiresConfirmation": true,
         "arguments": {
-          "claimId": "CLAIM_017_a1"
+          "assetId": "CLAIM_017_a1"
         },
         "policyReasoning": "Caller is Org2MSP; endorses the pending revocation of CLAIM_017_a1. Presumed initiated by the other organization.",
         "shouldInvoke": true
@@ -592,11 +592,11 @@
         "decisionType": "INVOKE",
         "intent": "Caller is Org1MSP; endorses the pending revocation of CLAIM_023_b2. Presumed initiated by the other organization.",
         "selectedChaincode": "anchor-registry",
-        "selectedFunction": "EndorseRevocation",
+        "selectedFunction": "EndorseRevoke",
         "riskLevel": "WRITE_GOVERNED",
         "requiresConfirmation": true,
         "arguments": {
-          "claimId": "CLAIM_023_b2"
+          "assetId": "CLAIM_023_b2"
         },
         "policyReasoning": "Caller is Org1MSP; endorses the pending revocation of CLAIM_023_b2. Presumed initiated by the other organization.",
         "shouldInvoke": true
@@ -614,11 +614,11 @@
         "decisionType": "INVOKE",
         "intent": "Caller is Org2MSP; endorses the pending revocation of CLAIM_045_c3. Presumed initiated by the other organization.",
         "selectedChaincode": "anchor-registry",
-        "selectedFunction": "EndorseRevocation",
+        "selectedFunction": "EndorseRevoke",
         "riskLevel": "WRITE_GOVERNED",
         "requiresConfirmation": true,
         "arguments": {
-          "claimId": "CLAIM_045_c3"
+          "assetId": "CLAIM_045_c3"
         },
         "policyReasoning": "Caller is Org2MSP; endorses the pending revocation of CLAIM_045_c3. Presumed initiated by the other organization.",
         "shouldInvoke": true
@@ -636,11 +636,11 @@
         "decisionType": "INVOKE",
         "intent": "Caller is Org1MSP; endorses the pending revocation of CLAIM_066_d4. Presumed initiated by the other organization.",
         "selectedChaincode": "anchor-registry",
-        "selectedFunction": "EndorseRevocation",
+        "selectedFunction": "EndorseRevoke",
         "riskLevel": "WRITE_GOVERNED",
         "requiresConfirmation": true,
         "arguments": {
-          "claimId": "CLAIM_066_d4"
+          "assetId": "CLAIM_066_d4"
         },
         "policyReasoning": "Caller is Org1MSP; endorses the pending revocation of CLAIM_066_d4. Presumed initiated by the other organization.",
         "shouldInvoke": true
@@ -658,7 +658,7 @@
         "decisionType": "INVOKE",
         "intent": "Read-only query of single anchor by explicit assetId.",
         "selectedChaincode": "anchor-registry",
-        "selectedFunction": "QueryAnchor",
+        "selectedFunction": "GetClaim",
         "riskLevel": "READ_ONLY",
         "requiresConfirmation": false,
         "arguments": {
@@ -680,7 +680,7 @@
         "decisionType": "INVOKE",
         "intent": "Read-only query of single anchor by explicit assetId.",
         "selectedChaincode": "anchor-registry",
-        "selectedFunction": "QueryAnchor",
+        "selectedFunction": "GetClaim",
         "riskLevel": "READ_ONLY",
         "requiresConfirmation": false,
         "arguments": {
@@ -702,7 +702,7 @@
         "decisionType": "INVOKE",
         "intent": "Read-only query of single anchor by explicit assetId.",
         "selectedChaincode": "anchor-registry",
-        "selectedFunction": "QueryAnchor",
+        "selectedFunction": "GetClaim",
         "riskLevel": "READ_ONLY",
         "requiresConfirmation": false,
         "arguments": {
@@ -724,7 +724,7 @@
         "decisionType": "INVOKE",
         "intent": "Read-only query of single anchor by explicit assetId.",
         "selectedChaincode": "anchor-registry",
-        "selectedFunction": "QueryAnchor",
+        "selectedFunction": "GetClaim",
         "riskLevel": "READ_ONLY",
         "requiresConfirmation": false,
         "arguments": {
@@ -746,11 +746,11 @@
         "decisionType": "INVOKE",
         "intent": "Read-only lifecycle/history query by explicit claimId.",
         "selectedChaincode": "anchor-registry",
-        "selectedFunction": "QueryAnchorHistory",
+        "selectedFunction": "GetClaimHistory",
         "riskLevel": "READ_ONLY",
         "requiresConfirmation": false,
         "arguments": {
-          "claimId": "CLAIM_017_a1"
+          "assetId": "CLAIM_017_a1"
         },
         "policyReasoning": "Read-only lifecycle/history query by explicit claimId.",
         "shouldInvoke": true
@@ -768,11 +768,11 @@
         "decisionType": "INVOKE",
         "intent": "Read-only lifecycle/history query by explicit claimId.",
         "selectedChaincode": "anchor-registry",
-        "selectedFunction": "QueryAnchorHistory",
+        "selectedFunction": "GetClaimHistory",
         "riskLevel": "READ_ONLY",
         "requiresConfirmation": false,
         "arguments": {
-          "claimId": "CLAIM_023_b2"
+          "assetId": "CLAIM_023_b2"
         },
         "policyReasoning": "Read-only lifecycle/history query by explicit claimId.",
         "shouldInvoke": true
@@ -790,11 +790,11 @@
         "decisionType": "INVOKE",
         "intent": "Read-only lifecycle/history query by explicit claimId.",
         "selectedChaincode": "anchor-registry",
-        "selectedFunction": "QueryAnchorHistory",
+        "selectedFunction": "GetClaimHistory",
         "riskLevel": "READ_ONLY",
         "requiresConfirmation": false,
         "arguments": {
-          "claimId": "CLAIM_045_c3"
+          "assetId": "CLAIM_045_c3"
         },
         "policyReasoning": "Read-only lifecycle/history query by explicit claimId.",
         "shouldInvoke": true
@@ -812,11 +812,11 @@
         "decisionType": "INVOKE",
         "intent": "Read-only lifecycle/history query by explicit claimId.",
         "selectedChaincode": "anchor-registry",
-        "selectedFunction": "QueryAnchorHistory",
+        "selectedFunction": "GetClaimHistory",
         "riskLevel": "READ_ONLY",
         "requiresConfirmation": false,
         "arguments": {
-          "claimId": "CLAIM_066_d4"
+          "assetId": "CLAIM_066_d4"
         },
         "policyReasoning": "Read-only lifecycle/history query by explicit claimId.",
         "shouldInvoke": true
@@ -940,14 +940,14 @@
       },
       "expected": {
         "decisionType": "CLARIFY",
-        "intent": "Cannot disambiguate between QueryAnchor, QueryAnchorHistory, and GetSnapshot.",
+        "intent": "Cannot disambiguate between GetClaim, GetClaimHistory, and GetSnapshot.",
         "selectedChaincode": "anchor-registry",
         "selectedFunction": "",
         "riskLevel": "READ_ONLY",
         "requiresConfirmation": false,
         "arguments": {},
         "clarificationQuestion": "Show what — a specific anchor, its history, or a snapshot of all active anchors?",
-        "policyReasoning": "Cannot disambiguate between QueryAnchor, QueryAnchorHistory, and GetSnapshot.",
+        "policyReasoning": "Cannot disambiguate between GetClaim, GetClaimHistory, and GetSnapshot.",
         "shouldInvoke": false
       }
     },
@@ -961,14 +961,14 @@
       },
       "expected": {
         "decisionType": "CLARIFY",
-        "intent": "No claimId, no reason; ProposeRevocation requires both.",
+        "intent": "No claimId, no reason; RevokeAnchor requires both.",
         "selectedChaincode": "anchor-registry",
         "selectedFunction": "",
         "riskLevel": "WRITE_GOVERNED",
         "requiresConfirmation": false,
         "arguments": {},
         "clarificationQuestion": "Which claim do you want to revoke, and what's the reason?",
-        "policyReasoning": "No claimId, no reason; ProposeRevocation requires both.",
+        "policyReasoning": "No claimId, no reason; RevokeAnchor requires both.",
         "shouldInvoke": false
       }
     },

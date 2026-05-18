@@ -15,7 +15,7 @@ organizations:
   - id: Org2MSP
     role: governing-organization
 
-# Activation requires both organizations to have called EndorseAnchor.
+# Activation requires both organizations to have called EndorseClaim.
 activation_policy:
   rule: AND
   required_endorsers:
@@ -23,7 +23,7 @@ activation_policy:
     - Org2MSP
   applies_to:
     - ProposeAnchor      # creates the PROPOSED claim
-    - EndorseAnchor      # individual org endorsement; ACTIVE only when both present
+    - EndorseClaim      # individual org endorsement; ACTIVE only when both present
   transitions_to: ACTIVE
 
 # Revocation requires the org that did NOT initiate to endorse.
@@ -34,17 +34,17 @@ revocation_policy:
     - Org1MSP
     - Org2MSP
   applies_to:
-    - ProposeRevocation
-    - EndorseRevocation
+    - RevokeAnchor
+    - EndorseRevoke
   must_be_different_orgs: true   # endorser ≠ initiator
   intermediate_state: REVOKE_PENDING
   final_state: REVOKED
 
 # Reads are open to both governing organizations.
 read_policy:
-  QueryAnchor:
+  GetClaim:
     allowed_for: [Org1MSP, Org2MSP]
-  QueryAnchorHistory:
+  GetClaimHistory:
     allowed_for: [Org1MSP, Org2MSP]
   GetSnapshot:
     allowed_for: [Org1MSP, Org2MSP]

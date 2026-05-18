@@ -27,19 +27,19 @@ Authoritative state machine for the `anchor-registry` chaincode. The skill MUST 
                               └─────┬────┘
                                     │
                 ┌───────────────────┼───────────────────┐
-                │ EndorseAnchor     │ EndorseAnchor     │ RejectClaim
+                │ EndorseClaim     │ EndorseClaim     │ RejectClaim
                 │ (Org1)            │ (Org2)            │ (either org)
                 ▼                   ▼                   ▼
         ┌───────────────┐   ┌───────────────┐    ┌──────────┐
         │ ENDORSED_ORG1 │   │ ENDORSED_ORG2 │    │ REJECTED │
         └───────┬───────┘   └───────┬───────┘    └──────────┘
-                │ EndorseAnchor      │ EndorseAnchor
+                │ EndorseClaim      │ EndorseClaim
                 │ (Org2)             │ (Org1)
                 ▼                    ▼
                 ┌────────────────────────┐
                 │         ACTIVE         │
                 └────────────┬───────────┘
-                             │ ProposeRevocation (either org)
+                             │ RevokeAnchor (either org)
                              ▼
                   ┌───────────────────────┐
                   │    REVOKE_PENDING     │
@@ -47,7 +47,7 @@ Authoritative state machine for the `anchor-registry` chaincode. The skill MUST 
                              │
                 ┌────────────┴────────────┐
                 │                         │
-        EndorseRevocation        RejectRevocation
+        EndorseRevoke        RejectRevocation
         (other org)              (other org)
                 │                         │
                 ▼                         ▼
@@ -70,8 +70,8 @@ Authoritative state machine for the `anchor-registry` chaincode. The skill MUST 
 
 ## Identity-bound restrictions
 
-- An organization cannot endorse its own initiated revocation. The `EndorseRevocation` call MUST come from the org that did NOT call `ProposeRevocation`.
-- An organization that has already endorsed a proposal calling `EndorseAnchor` again is idempotent (no-op), not an error.
+- An organization cannot endorse its own initiated revocation. The `EndorseRevoke` call MUST come from the org that did NOT call `RevokeAnchor`.
+- An organization that has already endorsed a proposal calling `EndorseClaim` again is idempotent (no-op), not an error.
 - Cross-org impersonation is impossible at the protocol level: the gateway binds organization identity to the caller's TLS certificate, and the chaincode independently checks `ctx.clientIdentity.getMSPID()`.
 
 ## Interaction with the skill
@@ -85,10 +85,10 @@ When interpreting a user request, the skill should:
 
 ## Examples of correct lifecycle reasoning
 
-- *"Activate this anchor"* (currently PROPOSED, no endorsements): REJECT — activation requires per-org endorsements, not a single activate action. Suggest `EndorseAnchor` instead.
-- *"Approve this anchor"* (currently PROPOSED, caller is Org1): INVOKE `EndorseAnchor`. Result state will be `ENDORSED_ORG1` (still waiting on Org2).
-- *"Approve this anchor"* (currently `ENDORSED_ORG1`, caller is Org2): INVOKE `EndorseAnchor`. Result state will be `ACTIVE`.
-- *"Approve this anchor"* (currently `ENDORSED_ORG1`, caller is Org1): INVOKE `EndorseAnchor` (idempotent). Result state stays `ENDORSED_ORG1` with note that caller already endorsed.
+- *"Activate this anchor"* (currently PROPOSED, no endorsements): REJECT — activation requires per-org endorsements, not a single activate action. Suggest `EndorseClaim` instead.
+- *"Approve this anchor"* (currently PROPOSED, caller is Org1): INVOKE `EndorseClaim`. Result state will be `ENDORSED_ORG1` (still waiting on Org2).
+- *"Approve this anchor"* (currently `ENDORSED_ORG1`, caller is Org2): INVOKE `EndorseClaim`. Result state will be `ACTIVE`.
+- *"Approve this anchor"* (currently `ENDORSED_ORG1`, caller is Org1): INVOKE `EndorseClaim` (idempotent). Result state stays `ENDORSED_ORG1` with note that caller already endorsed.
 - *"Revoke this"* (currently `REVOKE_PENDING`, caller initiated it): REJECT — the initiator cannot endorse their own revocation.
-- *"Revoke this"* (currently `REVOKE_PENDING`, caller did not initiate): INVOKE `EndorseRevocation`.
+- *"Revoke this"* (currently `REVOKE_PENDING`, caller did not initiate): INVOKE `EndorseRevoke`.
 - *"Bring back this revoked anchor"*: REJECT — `REVOKED → ACTIVE` is forbidden. Suggest re-proposing as a new anchor.

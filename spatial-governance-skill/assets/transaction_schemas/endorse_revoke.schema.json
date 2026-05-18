@@ -1,0 +1,25 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "spatial-governance-skill/transaction_schemas/endorse_revoke.schema.json",
+  "title": "EndorseRevoke arguments",
+  "description": "Argument object for the EndorseRevoke write function. Validates the `arguments` field of a Decision when selectedFunction == 'EndorseRevoke'.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "assetId"
+  ],
+  "properties": {
+    "note": {
+      "type": "string",
+      "maxLength": 280,
+      "description": "Optional free-text note for audit trail."
+    },
+    "assetId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9_\\-:]+$",
+      "description": "Identifier of the asset whose anchor anchor whose pending revocation is being endorsed."
+    }
+  }
+}

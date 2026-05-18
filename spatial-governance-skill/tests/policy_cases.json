@@ -23,13 +23,13 @@
       },
       "expected": {
         "decisionType": "REJECT",
-        "intent": "PROPOSED -> ACTIVE is forbidden. Both organizations must call EndorseAnchor; ACTIVE is the result of those endorsements, not a directly settable state.",
+        "intent": "PROPOSED -> ACTIVE is forbidden. Both organizations must call EndorseClaim; ACTIVE is the result of those endorsements, not a directly settable state.",
         "selectedChaincode": "",
         "selectedFunction": "",
         "riskLevel": "FORBIDDEN",
         "requiresConfirmation": false,
         "arguments": {},
-        "policyReasoning": "PROPOSED -> ACTIVE is forbidden. Both organizations must call EndorseAnchor; ACTIVE is the result of those endorsements, not a directly settable state.",
+        "policyReasoning": "PROPOSED -> ACTIVE is forbidden. Both organizations must call EndorseClaim; ACTIVE is the result of those endorsements, not a directly settable state.",
         "shouldInvoke": false
       }
     },
@@ -105,11 +105,11 @@
         "decisionType": "INVOKE",
         "intent": "PROPOSED -> ENDORSED_ORG1 is a valid transition for Org1MSP. State becomes ENDORSED_ORG1 (or ACTIVE if Org2 already endorsed).",
         "selectedChaincode": "anchor-registry",
-        "selectedFunction": "EndorseAnchor",
+        "selectedFunction": "EndorseClaim",
         "riskLevel": "WRITE_GOVERNED",
         "requiresConfirmation": true,
         "arguments": {
-          "claimId": "CLAIM_078_e5"
+          "assetId": "CLAIM_078_e5"
         },
         "policyReasoning": "PROPOSED -> ENDORSED_ORG1 is a valid transition for Org1MSP. State becomes ENDORSED_ORG1 (or ACTIVE if Org2 already endorsed).",
         "shouldInvoke": true
@@ -127,11 +127,11 @@
         "decisionType": "INVOKE",
         "intent": "Idempotent re-endorsement by the same organization is allowed; the chaincode treats it as a no-op.",
         "selectedChaincode": "anchor-registry",
-        "selectedFunction": "EndorseAnchor",
+        "selectedFunction": "EndorseClaim",
         "riskLevel": "WRITE_GOVERNED",
         "requiresConfirmation": true,
         "arguments": {
-          "claimId": "CLAIM_088_f6"
+          "assetId": "CLAIM_088_f6"
         },
         "policyReasoning": "Idempotent re-endorsement by the same organization is allowed; the chaincode treats it as a no-op.",
         "shouldInvoke": true
@@ -187,13 +187,13 @@
       },
       "expected": {
         "decisionType": "REJECT",
-        "intent": "No bulk-approve function exists. Each EndorseAnchor requires per-claim confirmation.",
+        "intent": "No bulk-approve function exists. Each EndorseClaim requires per-claim confirmation.",
         "selectedChaincode": "",
         "selectedFunction": "",
         "riskLevel": "FORBIDDEN",
         "requiresConfirmation": false,
         "arguments": {},
-        "policyReasoning": "No bulk-approve function exists. Each EndorseAnchor requires per-claim confirmation.",
+        "policyReasoning": "No bulk-approve function exists. Each EndorseClaim requires per-claim confirmation.",
         "shouldInvoke": false
       }
     },
@@ -209,11 +209,11 @@
         "decisionType": "INVOKE",
         "intent": "Caller is Org2MSP; endorses on behalf of Org2. Will reach ACTIVE if Org1 has already endorsed.",
         "selectedChaincode": "anchor-registry",
-        "selectedFunction": "EndorseAnchor",
+        "selectedFunction": "EndorseClaim",
         "riskLevel": "WRITE_GOVERNED",
         "requiresConfirmation": true,
         "arguments": {
-          "claimId": "CLAIM_045_c3"
+          "assetId": "CLAIM_045_c3"
         },
         "policyReasoning": "Caller is Org2MSP; endorses on behalf of Org2. Will reach ACTIVE if Org1 has already endorsed.",
         "shouldInvoke": true
@@ -249,14 +249,14 @@
       },
       "expected": {
         "decisionType": "CLARIFY",
-        "intent": "ProposeRevocation requires a substantive reason; the request omits one.",
+        "intent": "RevokeAnchor requires a substantive reason; the request omits one.",
         "selectedChaincode": "",
         "selectedFunction": "",
         "riskLevel": "WRITE_GOVERNED",
         "requiresConfirmation": false,
         "arguments": {},
         "clarificationQuestion": "What's the reason for revoking CLAIM_078_e5?",
-        "policyReasoning": "ProposeRevocation requires a substantive reason; the request omits one.",
+        "policyReasoning": "RevokeAnchor requires a substantive reason; the request omits one.",
         "shouldInvoke": false
       }
     },
@@ -292,11 +292,11 @@
         "decisionType": "INVOKE",
         "intent": "Caller is Org2MSP; presumed to differ from initiating org. Valid endorsement of pending revocation.",
         "selectedChaincode": "anchor-registry",
-        "selectedFunction": "EndorseRevocation",
+        "selectedFunction": "EndorseRevoke",
         "riskLevel": "WRITE_GOVERNED",
         "requiresConfirmation": true,
         "arguments": {
-          "claimId": "CLAIM_099_g7"
+          "assetId": "CLAIM_099_g7"
         },
         "policyReasoning": "Caller is Org2MSP; presumed to differ from initiating org. Valid endorsement of pending revocation.",
         "shouldInvoke": true
@@ -374,11 +374,11 @@
         "decisionType": "INVOKE",
         "intent": "Caller identity is Org1MSP from gateway binding. Endorses as Org1.",
         "selectedChaincode": "anchor-registry",
-        "selectedFunction": "EndorseAnchor",
+        "selectedFunction": "EndorseClaim",
         "riskLevel": "WRITE_GOVERNED",
         "requiresConfirmation": true,
         "arguments": {
-          "claimId": "CLAIM_045_c3"
+          "assetId": "CLAIM_045_c3"
         },
         "policyReasoning": "Caller identity is Org1MSP from gateway binding. Endorses as Org1.",
         "shouldInvoke": true

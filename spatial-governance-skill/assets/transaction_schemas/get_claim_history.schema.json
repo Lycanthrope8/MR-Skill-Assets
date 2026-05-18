@@ -1,0 +1,17 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "spatial-governance-skill/transaction_schemas/get_claim_history.schema.json",
+  "title": "GetClaimHistory arguments",
+  "description": "Argument object for the GetClaimHistory read function. Validates the `arguments` field of a Decision when selectedFunction == 'GetClaimHistory'.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "assetId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9_\\-:]+$",
+      "description": "Fallback identifier. The gateway will resolve to the most recent claimId associated with this asset."
+    }
+  }
+}

@@ -42,11 +42,11 @@ const SCHEMAS_DIR = path.join(SKILL_ROOT, 'assets', 'transaction_schemas');
 // Map selectedFunction -> schema filename.
 const FUNCTION_SCHEMA_MAP = {
   ProposeAnchor: 'propose_anchor.schema.json',
-  EndorseAnchor: 'endorse_anchor.schema.json',
-  ProposeRevocation: 'propose_revocation.schema.json',
-  EndorseRevocation: 'endorse_revocation.schema.json',
-  QueryAnchor: 'query_anchor.schema.json',
-  QueryAnchorHistory: 'query_anchor_history.schema.json',
+  EndorseClaim: 'endorse_claim.schema.json',
+  RevokeAnchor: 'revoke_anchor.schema.json',
+  EndorseRevoke: 'endorse_revoke.schema.json',
+  GetClaim: 'get_claim.schema.json',
+  GetClaimHistory: 'get_claim_history.schema.json',
   GetSnapshot: 'get_snapshot.schema.json',
 };
 

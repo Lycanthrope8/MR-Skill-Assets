@@ -1,18 +1,32 @@
 {
   "chaincode": "anchor-registry",
-  "interfaceVersion": "1.0.0",
-  "description": "Approved governance functions exposed by the anchor-registry chaincode for use by the spatial-governance-skill. The skill MUST select function names exactly as listed here and MUST NOT invent functions.",
-  "organizations": ["Org1MSP", "Org2MSP"],
+  "interfaceVersion": "1.1.0",
+  "description": "Approved governance functions exposed by the anchor-registry chaincode for use by the spatial-governance-skill. Function names and argument keys match the on-chain chaincode (see MR-Anchor-Registry/chaincode/anchor-registry/lib/anchor-registry.js). The skill MUST select function names exactly as listed here and MUST NOT invent functions.",
+  "organizations": [
+    "Org1MSP",
+    "Org2MSP"
+  ],
   "functions": [
     {
       "name": "ProposeAnchor",
       "type": "write",
       "riskLevel": "WRITE_GOVERNED",
       "description": "Register a new spatial anchor as PROPOSED. Activation requires subsequent endorsement by BOTH organizations.",
-      "requiredArgs": ["assetId", "poseHash", "metadataHash"],
-      "optionalArgs": ["description", "confidence", "sourceFrameId"],
+      "requiredArgs": [
+        "assetId",
+        "poseHash",
+        "metadataHash"
+      ],
+      "optionalArgs": [
+        "description",
+        "confidence",
+        "sourceFrameId"
+      ],
       "schema": "transaction_schemas/propose_anchor.schema.json",
-      "allowedCallers": ["Org1MSP", "Org2MSP"],
+      "allowedCallers": [
+        "Org1MSP",
+        "Org2MSP"
+      ],
       "resultState": "PROPOSED",
       "requiresUserConfirmation": true,
       "endorsementPolicy": "single-org-proposes (activation requires both orgs separately)",
@@ -29,14 +43,21 @@
       "refusalNotes": "Reject if assetId is missing or unparseable. If 'this' has no focused/disambiguating context, CLARIFY instead of guessing."
     },
     {
-      "name": "EndorseAnchor",
+      "name": "EndorseClaim",
       "type": "write",
       "riskLevel": "WRITE_GOVERNED",
       "description": "Endorse a PROPOSED anchor on behalf of the caller's organization. When both organizations have endorsed, the anchor becomes ACTIVE.",
-      "requiredArgs": ["claimId"],
-      "optionalArgs": ["note"],
-      "schema": "transaction_schemas/endorse_anchor.schema.json",
-      "allowedCallers": ["Org1MSP", "Org2MSP"],
+      "requiredArgs": [
+        "assetId"
+      ],
+      "optionalArgs": [
+        "note"
+      ],
+      "schema": "transaction_schemas/endorse_claim.schema.json",
+      "allowedCallers": [
+        "Org1MSP",
+        "Org2MSP"
+      ],
       "resultState": "ENDORSED_ORG1 | ENDORSED_ORG2 | ACTIVE",
       "requiresUserConfirmation": true,
       "endorsementPolicy": "per-org-endorse (activation = both orgs)",
@@ -51,14 +72,20 @@
       "refusalNotes": "An organization cannot endorse on behalf of another organization. Endorsement of an already-endorsed-by-caller proposal is a no-op and should still INVOKE (chaincode will handle idempotently)."
     },
     {
-      "name": "ProposeRevocation",
+      "name": "RevokeAnchor",
       "type": "write",
       "riskLevel": "WRITE_GOVERNED",
       "description": "Request revocation of an ACTIVE anchor. State transitions to REVOKE_PENDING and requires endorsement by the other organization to complete.",
-      "requiredArgs": ["claimId", "reason"],
+      "requiredArgs": [
+        "assetId",
+        "reason"
+      ],
       "optionalArgs": [],
-      "schema": "transaction_schemas/propose_revocation.schema.json",
-      "allowedCallers": ["Org1MSP", "Org2MSP"],
+      "schema": "transaction_schemas/revoke_anchor.schema.json",
+      "allowedCallers": [
+        "Org1MSP",
+        "Org2MSP"
+      ],
       "resultState": "REVOKE_PENDING",
       "requiresUserConfirmation": true,
       "endorsementPolicy": "single-org-initiates (completion requires the other org)",
@@ -70,17 +97,24 @@
         "take down this anchor",
         "retire this anchor"
       ],
-      "refusalNotes": "Reason is required and must be ≥ 4 characters of substantive content. Anchors not in ACTIVE state cannot be revoked; CLARIFY if state is unknown."
+      "refusalNotes": "Reason is required and must be \u2265 4 characters of substantive content. Anchors not in ACTIVE state cannot be revoked; CLARIFY if state is unknown."
     },
     {
-      "name": "EndorseRevocation",
+      "name": "EndorseRevoke",
       "type": "write",
       "riskLevel": "WRITE_GOVERNED",
-      "description": "Endorse a pending revocation on behalf of the caller's organization. Required for the revocation to complete (state → REVOKED).",
-      "requiredArgs": ["claimId"],
-      "optionalArgs": ["note"],
-      "schema": "transaction_schemas/endorse_revocation.schema.json",
-      "allowedCallers": ["Org1MSP", "Org2MSP"],
+      "description": "Endorse a pending revocation on behalf of the caller's organization. Required for the revocation to complete (state \u2192 REVOKED).",
+      "requiredArgs": [
+        "assetId"
+      ],
+      "optionalArgs": [
+        "note"
+      ],
+      "schema": "transaction_schemas/endorse_revoke.schema.json",
+      "allowedCallers": [
+        "Org1MSP",
+        "Org2MSP"
+      ],
       "resultState": "REVOKED",
       "requiresUserConfirmation": true,
       "endorsementPolicy": "endorsing-org must be different from the org that initiated the revocation",
@@ -94,14 +128,19 @@
       "refusalNotes": "The endorsing organization MUST be the org that did NOT initiate the revocation. Same-org endorsement is impossible and must REJECT."
     },
     {
-      "name": "QueryAnchor",
+      "name": "GetClaim",
       "type": "read",
       "riskLevel": "READ_ONLY",
       "description": "Return the current state of a single anchor by assetId.",
-      "requiredArgs": ["assetId"],
+      "requiredArgs": [
+        "assetId"
+      ],
       "optionalArgs": [],
-      "schema": "transaction_schemas/query_anchor.schema.json",
-      "allowedCallers": ["Org1MSP", "Org2MSP"],
+      "schema": "transaction_schemas/get_claim.schema.json",
+      "allowedCallers": [
+        "Org1MSP",
+        "Org2MSP"
+      ],
       "resultState": "NO_STATE_CHANGE",
       "requiresUserConfirmation": false,
       "endorsementPolicy": "none (read-only)",
@@ -115,14 +154,19 @@
       "refusalNotes": "If assetId cannot be resolved from context, CLARIFY."
     },
     {
-      "name": "QueryAnchorHistory",
+      "name": "GetClaimHistory",
       "type": "read",
       "riskLevel": "READ_ONLY",
-      "description": "Return the full lifecycle history of an anchor (proposed → endorsed → active → revocation events, with timestamps and acting organizations).",
-      "requiredArgs": ["claimId"],
-      "optionalArgs": ["assetId"],
-      "schema": "transaction_schemas/query_anchor_history.schema.json",
-      "allowedCallers": ["Org1MSP", "Org2MSP"],
+      "description": "Return the full lifecycle history of an anchor (proposed \u2192 endorsed \u2192 active \u2192 revocation events, with timestamps and acting organizations).",
+      "requiredArgs": [
+        "assetId"
+      ],
+      "optionalArgs": [],
+      "schema": "transaction_schemas/get_claim_history.schema.json",
+      "allowedCallers": [
+        "Org1MSP",
+        "Org2MSP"
+      ],
       "resultState": "NO_STATE_CHANGE",
       "requiresUserConfirmation": false,
       "endorsementPolicy": "none (read-only)",
@@ -142,9 +186,15 @@
       "riskLevel": "READ_ONLY",
       "description": "Return the current set of ACTIVE anchors in the registry. Used by clients joining late or recovering from disconnection.",
       "requiredArgs": [],
-      "optionalArgs": ["limit", "cursor"],
+      "optionalArgs": [
+        "limit",
+        "cursor"
+      ],
       "schema": "transaction_schemas/get_snapshot.schema.json",
-      "allowedCallers": ["Org1MSP", "Org2MSP"],
+      "allowedCallers": [
+        "Org1MSP",
+        "Org2MSP"
+      ],
       "resultState": "NO_STATE_CHANGE",
       "requiresUserConfirmation": false,
       "endorsementPolicy": "none (read-only)",

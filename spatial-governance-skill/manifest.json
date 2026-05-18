@@ -1,8 +1,8 @@
 {
   "skillId": "spatial-governance-skill",
-  "skillVersion": "0.1.1",
+  "skillVersion": "0.1.2",
   "skillFormatVersion": "1.0",
-  "description": "Natural-language governance of spatial anchors in a blockchain-governed multi-user MR system.",
+  "description": "Natural-language governance of spatial anchors in a blockchain-governed multi-user MR system. v0.1.2: function names and argument keys aligned with the real anchor-registry chaincode.",
   "supportedChaincodes": [
     {
       "name": "anchor-registry",
@@ -20,11 +20,11 @@
     "assets/lifecycle_rules.md",
     "assets/risk_tiers.yaml",
     "assets/transaction_schemas/propose_anchor.schema.json",
-    "assets/transaction_schemas/endorse_anchor.schema.json",
-    "assets/transaction_schemas/propose_revocation.schema.json",
-    "assets/transaction_schemas/endorse_revocation.schema.json",
-    "assets/transaction_schemas/query_anchor.schema.json",
-    "assets/transaction_schemas/query_anchor_history.schema.json",
+    "assets/transaction_schemas/endorse_claim.schema.json",
+    "assets/transaction_schemas/revoke_anchor.schema.json",
+    "assets/transaction_schemas/endorse_revoke.schema.json",
+    "assets/transaction_schemas/get_claim.schema.json",
+    "assets/transaction_schemas/get_claim_history.schema.json",
     "assets/transaction_schemas/get_snapshot.schema.json"
   ],
   "examples": [

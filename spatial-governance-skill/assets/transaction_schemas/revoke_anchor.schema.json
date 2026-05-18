@@ -1,0 +1,27 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "spatial-governance-skill/transaction_schemas/revoke_anchor.schema.json",
+  "title": "RevokeAnchor arguments",
+  "description": "Argument object for the RevokeAnchor write function. Validates the `arguments` field of a Decision when selectedFunction == 'RevokeAnchor'.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "assetId",
+    "reason"
+  ],
+  "properties": {
+    "reason": {
+      "type": "string",
+      "minLength": 4,
+      "maxLength": 280,
+      "description": "Substantive reason for revocation. Must be at least 4 characters of non-trivial content. Stored on-chain."
+    },
+    "assetId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9_\\-:]+$",
+      "description": "Identifier of the asset whose anchor active anchor (asset) to revoke."
+    }
+  }
+}
