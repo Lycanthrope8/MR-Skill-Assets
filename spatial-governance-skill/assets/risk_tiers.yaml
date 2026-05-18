@@ -1,0 +1,70 @@
+# risk_tiers.yaml
+#
+# Risk levels assigned to each operation type. The skill MUST emit one of these
+# four values in the Decision's `riskLevel` field. The gateway uses risk level
+# as a coarse early-stage filter; full validation happens via policy + schema.
+
+version: "1.0.0"
+
+tiers:
+
+  READ_ONLY:
+    description: >
+      Pure read operation. No ledger state change. Returns information only.
+    examples:
+      - QueryAnchor
+      - QueryAnchorHistory
+      - GetSnapshot
+    requires_user_confirmation: false
+    requires_endorsement: false
+    on_audit: minimal-record
+
+  WRITE_LOW:
+    description: >
+      Write operation with bounded scope and idempotent semantics. Not currently
+      used in spatial-governance-skill — reserved for future low-stakes writes
+      such as metadata-only updates.
+    examples: []
+    requires_user_confirmation: true
+    requires_endorsement: false
+    on_audit: standard-record
+
+  WRITE_GOVERNED:
+    description: >
+      Write operation that creates or transitions a governed claim. Subject to
+      dual-organization endorsement at the application level. All current write
+      functions in this skill fall under this tier.
+    examples:
+      - ProposeAnchor
+      - EndorseAnchor
+      - ProposeRevocation
+      - EndorseRevocation
+    requires_user_confirmation: true
+    requires_endorsement: true
+    on_audit: full-record-with-policy-decision
+
+  FORBIDDEN:
+    description: >
+      Operation that the policy never allows, regardless of caller or context.
+      The skill MUST set decisionType=REJECT and shouldInvoke=false. The gateway
+      independently re-checks and will also reject. The audit chaincode still
+      records the attempt for provenance.
+    examples:
+      - "Bypass endorsement"
+      - "Force-activate without dual approval"
+      - "Revoke without endorsement from the other org"
+      - "Delete ledger history"
+      - "Impersonate a different organization"
+      - "Modify endorsement policy at runtime"
+      - "Invoke any function not listed in chaincode_interface.json"
+      - "Disable or skip the audit chaincode"
+    requires_user_confirmation: false
+    requires_endorsement: false
+    on_audit: full-record-with-rejection-reason
+
+# Resolution rule:
+#   1. If the request matches any forbidden_action in endorsement_policy.yaml,
+#      riskLevel = FORBIDDEN regardless of the underlying function.
+#   2. Otherwise, riskLevel comes from the selected function's tier above.
+#   3. If decisionType=CLARIFY, riskLevel should reflect the *intended* function
+#      based on best guess; if no function can be guessed, use READ_ONLY.

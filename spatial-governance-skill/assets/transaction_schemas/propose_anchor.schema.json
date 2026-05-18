@@ -1,0 +1,44 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "spatial-governance-skill/transaction_schemas/propose_anchor.schema.json",
+  "title": "ProposeAnchor arguments",
+  "description": "Argument object for the ProposeAnchor write function. Validates the `arguments` field of a Decision when selectedFunction == 'ProposeAnchor'.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["assetId", "poseHash", "metadataHash"],
+  "properties": {
+    "assetId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9_\\-:]+$",
+      "description": "Identifier of the physical/virtual asset to anchor (e.g. AprilTag id, GUID, asset slug)."
+    },
+    "poseHash": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "description": "SHA-256 hash of the canonicalised pose (position, rotation, site-frame reference). Raw pose is NOT stored on-chain."
+    },
+    "metadataHash": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "description": "SHA-256 hash of canonicalised anchor metadata (class label, observation count, stability metrics, etc.)."
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 280,
+      "description": "Optional human-readable description for use in admin UIs. Not stored on-chain."
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Optional confidence score of the underlying perception."
+    },
+    "sourceFrameId": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Optional monotonically increasing frame identifier from the MR client (used for pose alignment provenance)."
+    }
+  }
+}

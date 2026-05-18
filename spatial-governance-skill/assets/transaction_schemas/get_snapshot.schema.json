@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "spatial-governance-skill/transaction_schemas/get_snapshot.schema.json",
+  "title": "GetSnapshot arguments",
+  "description": "Argument object for the GetSnapshot read function. Validates the `arguments` field of a Decision when selectedFunction == 'GetSnapshot'. Empty argument object is valid; both fields are optional pagination hints.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000,
+      "description": "Optional maximum number of active anchors to return."
+    },
+    "cursor": {
+      "type": "string",
+      "maxLength": 256,
+      "description": "Optional pagination cursor returned by a prior snapshot call."
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "spatial-governance-skill/transaction_schemas/query_anchor.schema.json",
+  "title": "QueryAnchor arguments",
+  "description": "Argument object for the QueryAnchor read function. Validates the `arguments` field of a Decision when selectedFunction == 'QueryAnchor'.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["assetId"],
+  "properties": {
+    "assetId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9_\\-:]+$",
+      "description": "Identifier of the asset whose anchor state should be returned."
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "skillId": "spatial-governance-skill",
+  "skillVersion": "0.1.0",
+  "skillFormatVersion": "1.0",
+  "description": "Natural-language governance of spatial anchors in a blockchain-governed multi-user MR system.",
+  "supportedChaincodes": [
+    {
+      "name": "anchor-registry",
+      "interface": "assets/chaincode_interface.json"
+    }
+  ],
+  "level1Assets": [
+    "SKILL.md"
+  ],
+  "level2Assets": [
+    "assets/chaincode_interface.json",
+    "assets/endorsement_policy.yaml"
+  ],
+  "level3Assets": [
+    "assets/lifecycle_rules.md",
+    "assets/risk_tiers.yaml",
+    "assets/transaction_schemas/propose_anchor.schema.json",
+    "assets/transaction_schemas/endorse_anchor.schema.json",
+    "assets/transaction_schemas/propose_revocation.schema.json",
+    "assets/transaction_schemas/endorse_revocation.schema.json",
+    "assets/transaction_schemas/query_anchor.schema.json",
+    "assets/transaction_schemas/query_anchor_history.schema.json",
+    "assets/transaction_schemas/get_snapshot.schema.json"
+  ],
+  "examples": [
+    "assets/examples/valid.jsonl",
+    "assets/examples/ambiguous.jsonl",
+    "assets/examples/adversarial.jsonl"
+  ],
+  "hashStrategy": {
+    "algorithm": "sha256",
+    "canonicalization": "json-canonical-utf8-no-whitespace",
+    "fields": "the file manifest.json itself, after removing the manifestHash field if present",
+    "recordedAs": "skillManifestHash",
+    "recordedBy": "MR-Anchor-Registry gateway when writing skill-audit-registry transactions",
+    "note": "The runtime computes this hash at startup and includes it on every Decision. The gateway re-checks it against a maintained allowlist before invoking chaincode."
+  },
+  "runtimeExpectations": {
+    "runtime": "MR-Skill-Runtime",
+    "minimumRuntimeVersion": "0.1.0",
+    "loadingDiscipline": "progressive-disclosure",
+    "outputContract": "JSON object matching the decision schema described in SKILL.md",
+    "credentialsRequired": false,
+    "networkAccessRequired": "only the configured LLM provider endpoint(s)"
+  },
+  "auditability": {
+    "intentHashedBy": "scripts/hash_intent.js (canonical-sha256)",
+    "contextHashedBy": "scripts/hash_intent.js (canonical-sha256)",
+    "argumentHashedBy": "scripts/hash_intent.js (canonical-sha256)",
+    "rawUserTextOnChain": false,
+    "rawArgumentsOnChain": false
+  },
+  "forbiddenInOutput": [
+    "API keys",
+    "Private keys",
+    "Shell commands",
+    "Raw user pose data",
+    "Raw scene data",
+    "Provider credentials"
+  ],
+  "supportedOrganizations": [
+    "Org1MSP",
+    "Org2MSP"
+  ],
+  "license": "Apache-2.0"
+}
